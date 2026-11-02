@@ -1,7 +1,7 @@
 {
   "name": "eulex-ppp",
-  "version": "0.3.4",
-  "description": "EULEX plant protection products: a grower's agent for the Treatment API test service (DE, HR). Checks a season's spray programme against the mirrored register, looks up registered uses, and reads the answers. Test service; rules not signed off.",
+  "version": "0.4.2",
+  "description": "EULEX plant protection products: a grower's agent for the Treatment API test service (DE, HR). Finds treatment options, checks whether sprays were allowed under the mirrored register, and drafts the treatment record. Test service; rules not signed off.",
   "author": {
     "name": "Augment"
   },

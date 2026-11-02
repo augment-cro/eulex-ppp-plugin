@@ -7,58 +7,46 @@ three skills:
 
 | Skill | Does |
 |---|---|
-| `eulex-ppp:check-season` | turns a grower's spray programme (products, dates, doses, water, crop, pickings) into a check against the register, puts every question the check raises to you, and sends back only the answers you give |
-| `eulex-ppp:look-up-register` | which products are registered on a crop, against a pest, with which dose, interval, number of applications and pre-harvest interval |
-| `eulex-ppp:read-answers` | what `compliant`, `non_compliant` and `indeterminate` mean, why a finding stays open, when to stop |
+| `eulex-ppp:find-treatment-options` | which products are registered on a crop and against a pest, with dose, interval, number of applications and pre-harvest interval; the one or two to act on in full |
+| `eulex-ppp:check-treatments` | whether the sprays you made or plan were allowed: your season checked against the register, every question the check raises put to you, and a report by who acts |
+| `eulex-ppp:record-treatments` | the electronic record of your treatments (Regulation (EU) 2023/564), with every missing field asked of you |
 
 **What it is not.** The service is a test service: its results are for evaluation and are
 not a basis for a treatment decision. Use rules are judged against the register as mirrored
 (emergency authorisations not covered), and the rules are not signed off. The agent never
 answers a question for you; a question you cannot answer stays open (`indeterminate`).
 
-## Install (two steps)
+## Install
 
-You need Claude Code and a tester key from Augment. The key goes into your environment,
-never into a file of this repository.
+You need a tester key from Augment. You paste it once on the service's sign-in page; it goes
+into no file and no environment variable.
 
-1. In the shell you start Claude Code from:
+**claude.ai** (Customize → Plugins): add this marketplace (`augment-cro/eulex-ppp-plugin`),
+install `eulex-ppp`, then open the plugin's Connectors tab and connect `treatment-api`. The
+service's sign-in page asks for your key.
 
-   ```bash
-   export TREATMENT_API_KEY=<your key>
-   ```
+**Claude Code:**
 
-2. In Claude Code:
-
-   ```
-   /plugin marketplace add augment-cro/eulex-ppp-plugin
-   /plugin install eulex-ppp@eulex-ppp
-   ```
-
-   From a shell instead: `claude plugin marketplace add augment-cro/eulex-ppp-plugin`,
-   then `claude plugin install eulex-ppp@eulex-ppp`.
-
-Then start a new session (or run `/reload-plugins`). `/mcp` lists
-`plugin:eulex-ppp:treatment-api` as connected. Describe your season in your own words, or
-start with `/eulex-ppp:check-season`.
-
-## Another host
-
-The plugin talks to `https://treatment-api-5s5qu3wura-ez.a.run.app/mcp` unless
-`TREATMENT_API_URL` names another MCP URL, for example a local container:
-
-```bash
-export TREATMENT_API_URL=http://127.0.0.1:8000/mcp
+```
+/plugin marketplace add augment-cro/eulex-ppp-plugin
+/plugin install eulex-ppp@eulex-ppp
 ```
 
-Set it before you start Claude Code, like the key.
+From a shell instead: `claude plugin marketplace add augment-cro/eulex-ppp-plugin`,
+then `claude plugin install eulex-ppp@eulex-ppp`. Start a new session (or run
+`/reload-plugins`), open `/mcp`, choose `plugin:eulex-ppp:treatment-api` and authenticate; the
+browser opens the sign-in page. A plugin installed on claude.ai reaches Claude Code on its own.
+
+Then `/mcp` lists `plugin:eulex-ppp:treatment-api` as connected. Describe your season in your
+own words, or start with `/eulex-ppp:check-treatments`.
 
 ## Troubleshooting
 
-- `/mcp` shows the server failing, or every call answers 401: the key is missing from the
-  environment Claude Code was started in, or it was revoked. Export it and start a new session.
-- Updates: third-party marketplaces do not update on their own. Run
+- `/mcp` shows the server needing authentication, or every call answers 401: sign in again
+  (`/mcp`, or Connectors on claude.ai). A revoked key ends its sign-ins too.
+- Updates: third-party marketplaces do not update on their own. In Claude Code run
   `/plugin marketplace update eulex-ppp`, then `claude plugin update eulex-ppp@eulex-ppp`
-  and start a new session.
+  and start a new session; on claude.ai, sync the marketplace under Customize → Plugins.
 - Remove: `claude plugin marketplace remove eulex-ppp` removes the marketplace and its plugin.
 
 The plugin in `plugins/eulex-ppp/` is a copy; it is maintained in Augment's project

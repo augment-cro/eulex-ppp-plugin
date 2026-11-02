@@ -1,0 +1,11 @@
+---
+name: record-treatments
+description: Drafts the electronic record of plant-protection treatments under Regulation (EU) 2023/564 from a grower's sprays, for Germany or Croatia, and asks the grower for every field that is missing. Use when a grower wants their treatments written up or documented - "Spritzprotokoll erstellen", "Aufzeichnungen für die Behörde", "evidencija o uporabi sredstava za zaštitu bilja", "napravi mi zapis o prskanju", "I need my spray log". Ends with the drafted record as a table and the list of fields the grower must still give. Whether the sprays were allowed, and finding options, are other jobs.
+---
+
+# Record treatments
+
+1. **Sequence.** Per spray, in date order, only what the grower gave: `applied_at`, the authorisation number, dose and unit, area, parcel, water, growth stage, method, and the `target` as the grower named it. The crop code comes from `resolve_term`.
+2. **Draft.** `draft_records` with the sequence. Show the grower the record as a table; values marked as looked up come from the register, which you say once.
+3. **Missing fields.** Ask the grower for each flagged field, naming the spray by date and product, add the answers to the sequence and call `draft_records` again.
+4. **End** when no field is flagged or the grower cannot give the remaining ones; list those as still to be filled in by hand.
