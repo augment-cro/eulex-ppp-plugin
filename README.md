@@ -1,14 +1,14 @@
 # eulex-ppp — Claude Code plugin for the Treatment API test service
 
 This repository is a Claude Code plugin marketplace with one plugin, `eulex-ppp` (EULEX plant
-protection products). The plugin connects Claude Code to the Treatment API test service (DE
-and HR registers of plant protection products) through its MCP endpoint, and gives the agent
-three skills:
+protection products). The plugin connects Claude Code to the Treatment API test service (the
+national registers of plant protection products it serves) through its MCP endpoint, and
+gives the agent three skills:
 
 | Skill | Does |
 |---|---|
 | `eulex-ppp:find-treatment-options` | which products are registered on a crop and against a pest, with dose, interval, number of applications and pre-harvest interval; the one or two to act on in full |
-| `eulex-ppp:check-treatments` | whether the sprays you made or plan were allowed: your season checked against the register, every question the check raises put to you, and a report by who acts |
+| `eulex-ppp:check-treatments` | whether the sprays you made or plan were allowed: your season checked against the register, with one conclusion per spray, what you must answer, and what stays open with the register's words |
 | `eulex-ppp:record-treatments` | the electronic record of your treatments (Regulation (EU) 2023/564), with every missing field asked of you |
 
 **What it is not.** The service is a test service: its results are for evaluation and are

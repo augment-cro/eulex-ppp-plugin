@@ -6,7 +6,7 @@ Claude Code to the service and gives it one skill per grower job:
 | Skill | Job |
 |---|---|
 | `eulex-ppp:find-treatment-options` | which products are registered for a crop and a target, with dose, water, pre-harvest interval and limits; the one or two uses to act on in full |
-| `eulex-ppp:check-treatments` | whether the sprays a grower made or plans were allowed: the sequence from the grower's words, the questions put to the grower, the report by who acts |
+| `eulex-ppp:check-treatments` | whether the sprays a grower made or plans were allowed: the sequence from the grower's words, one conclusion per spray, what the grower must answer, what stays open with the register's words |
 | `eulex-ppp:record-treatments` | the electronic record of the treatments (Regulation (EU) 2023/564), with every missing field asked of the grower |
 
 The service gives the agent seven tools: `resolve_term`, `find_treatments`, `get_use`,
