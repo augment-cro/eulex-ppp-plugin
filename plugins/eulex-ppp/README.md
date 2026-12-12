@@ -15,8 +15,8 @@ The service gives the agent seven tools: `resolve_term`, `find_treatments`, `get
 texts the service did not judge) arrive with the service's MCP instructions; how to use each
 tool is in its description. A skill holds only the workflow of its job.
 
-**What it is not.** The service is a test service whose rules are not signed off
-(`rules_not_signed_off`): its results are for evaluation, not a basis for a treatment
+**What it is not.** The service is a test service and its results are information only:
+they are for evaluation, not a basis for a treatment
 decision. Use rules are judged against the mirrored register only. The agent has no judge
 of its own: a reading the grower disputes goes to the service's support queue (`report_issue`)
 on the grower's yes, and changes no verdict. A check of a season of a dozen sprays answers in

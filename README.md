@@ -13,7 +13,7 @@ gives the agent three skills:
 
 **What it is not.** The service is a test service: its results are for evaluation and are
 not a basis for a treatment decision. Use rules are judged against the register as mirrored
-(emergency authorisations not covered), and the rules are not signed off. The agent never
+(emergency authorisations not covered), and the results are information only. The agent never
 answers a question for you; a question you cannot answer stays open (`indeterminate`).
 
 ## Install
